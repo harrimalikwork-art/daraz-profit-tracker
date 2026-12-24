@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src data:; form-action 'none'; base-uri 'none'">
+  <title>Daraz Profit Tracker</title>
+  <meta name="description" content="Track orders and calculate profit or loss for Daraz sellers in Pakistan.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1 data-i18n="appTitle">Daraz Profit Tracker</h1>
+      <p class="muted" data-i18n="privacy">Your orders stay in this browser. Nothing is uploaded.</p>
+    </div>
+    <div class="actions">
+      <button id="btnLang" type="button"></button>
+      <button id="btnAdd" class="primary" data-i18n="addOrder">Add order</button>
+      <button id="btnImport" data-i18n="importCsv">Import CSV</button>
+      <button id="btnExport" data-i18n="exportCsv">Export CSV</button>
+      <button id="btnSettings" data-i18n="settings">Fees and settings</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="notices"></div>
+
+    <section class="filters" aria-label="Filters" data-i18n-aria="filters">
+      <label><span data-i18n="month">Month</span> <select id="fMonth"></select></label>
+      <label><span data-i18n="status">Status</span> <select id="fStatus"></select></label>
+      <label class="grow"><span data-i18n="search">Search</span> <input id="fSearch" type="search" placeholder="Order number, product or SKU" data-i18n-placeholder="searchHint"></label>
+    </section>
+
+    <section class="summary" aria-label="Summary" data-i18n-aria="summary">
+      <div class="hero">
+        <span class="label" id="profitLabel" data-i18n="netProfit">Net profit</span>
+        <strong id="kProfit"></strong>
+        <span class="muted" id="kProfitNote"></span>
+      </div>
+      <dl class="kpis">
+        <div><dt data-i18n="sales">Sales</dt><dd id="kRevenue"></dd></div>
+        <div><dt data-i18n="totalCosts">Total costs</dt><dd id="kCost"></dd></div>
+        <div><dt data-i18n="returnRate">Return rate</dt><dd id="kReturn"></dd></div>
+        <div><dt data-i18n="expectedOpen">Expected from open orders</dt><dd id="kExpected"></dd></div>
+      </dl>
+    </section>
+
+    <section class="panels">
+      <div class="panel">
+        <h2 data-i18n="profitByMonth">Profit by month</h2>
+        <div id="chart"></div>
+      </div>
+      <div class="panel">
+        <h2 data-i18n="moneyWent">Where the money went</h2>
+        <div id="breakdown"></div>
+      </div>
+      <div class="panel">
+        <h2 data-i18n="profitByProduct">Profit by product</h2>
+        <div id="products"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span data-i18n="orders">Orders</span> <span class="muted" id="orderCount"></span></h2>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Orders table" data-i18n-aria="ordersTable">
+        <table>
+          <thead>
+            <tr><th data-i18n="date">Date</th><th data-i18n="order">Order</th><th data-i18n="product">Product</th><th class="n" data-i18n="qty">Qty</th><th class="n" data-i18n="sale">Sale</th><th class="n" data-i18n="costs">Costs</th><th class="n" data-i18n="profit">Profit</th><th data-i18n="status">Status</th><th><span class="sr" data-i18n="actions">Actions</span></th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div id="empty" class="empty" hidden></div>
+    </section>
+  </main>
+
+  <footer class="muted" data-i18n="footer">
+    Unofficial tool, not affiliated with Daraz. Figures are estimates based on what you enter. Check them against your Daraz statement.
+  </footer>
+
+  <dialog id="dlgOrder" aria-labelledby="orderTitle">
+    <form id="formOrder" method="dialog">
+      <h2 id="orderTitle" data-i18n="addOrder">Add order</h2>
+      <div class="grid">
+        <label><span data-i18n="orderNumber">Order number</span> <input name="orderNo" required maxlength="60"></label>
+        <label><span data-i18n="date">Date</span> <input name="date" type="date" required></label>
+        <label class="wide"><span data-i18n="product">Product</span> <input name="product" required maxlength="200"></label>
+        <label><span data-i18n="sku">SKU</span> <input name="sku" maxlength="80"></label>
+        <label><span data-i18n="status">Status</span> <select name="status"></select></label>
+        <label><span data-i18n="quantity">Quantity</span> <input name="qty" type="number" min="1" step="1" required></label>
+        <label><span data-i18n="priceEach">Sale price, each</span> <input name="price" type="number" min="0" step="0.01" required></label>
+        <label><span data-i18n="costEach">Your cost, each</span> <input name="cost" type="number" min="0" step="0.01"></label>
+        <label><span data-i18n="discount">Discount you paid</span> <input name="discount" type="number" min="0" step="0.01"></label>
+        <label><span data-i18n="shippingPaid">Shipping you paid</span> <input name="shipping" type="number" min="0" step="0.01"></label>
+        <label><span data-i18n="packaging">Packaging</span> <input name="packaging" type="number" min="0" step="0.01"></label>
+        <label><span data-i18n="otherCost">Other cost</span> <input name="other" type="number" min="0" step="0.01"></label>
+        <label><span data-i18n="actualFees">Actual Daraz fees</span> <input name="actualFees" type="number" min="0" step="0.01" placeholder="Estimated" data-i18n-placeholder="estimated"></label>
+        <label class="wide check"><input name="damaged" type="checkbox"> <span data-i18n="damaged">Returned item cannot be sold again</span></label>
+        <label class="wide"><span data-i18n="notes">Notes</span> <input name="notes" maxlength="300"></label>
+      </div>
+      <p class="preview" id="preview" aria-live="polite"></p>
+      <div class="dialogactions">
+        <button type="button" data-close data-i18n="cancel">Cancel</button>
+        <button type="submit" class="primary" data-i18n="saveOrder">Save order</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgSettings" aria-labelledby="settingsTitle">
+    <form id="formSettings" method="dialog">
+      <h2 id="settingsTitle" data-i18n="settings">Fees and settings</h2>
+      <p class="muted" data-i18n="settingsHelp">Rates depend on your category and can change. Copy the current ones from your Daraz Seller Center or your account statement.</p>
+      <div class="grid">
+        <label><span data-i18n="commissionPct">Commission %</span> <input name="commissionPct" type="number" min="0" max="100" step="0.01" required></label>
+        <label><span data-i18n="paymentPct">Payment fee %</span> <input name="paymentPct" type="number" min="0" max="100" step="0.01" required></label>
+        <label><span data-i18n="feeTaxPct">Sales tax on fees %</span> <input name="feeTaxPct" type="number" min="0" max="100" step="0.01" required></label>
+        <label><span data-i18n="withholdingPct">Tax withheld on sales %</span> <input name="withholdingPct" type="number" min="0" max="100" step="0.01" required></label>
+        <label><span data-i18n="packagingEach">Packaging per order, Rs</span> <input name="packaging" type="number" min="0" step="0.01" required></label>
+        <label><span data-i18n="returnEach">Cost per return, Rs</span> <input name="returnFee" type="number" min="0" step="0.01" required></label>
+      </div>
+      <h3 data-i18n="backup">Backup</h3>
+      <p class="muted" data-i18n="backupHelp">Clearing your browser data also deletes your orders. Save a backup often.</p>
+      <div class="actions">
+        <button type="button" id="btnBackup" data-i18n="downloadBackup">Download backup</button>
+        <button type="button" id="btnRestore" data-i18n="restoreBackup">Restore backup</button>
+        <button type="button" id="btnClear" class="danger" data-i18n="deleteAll">Delete all orders</button>
+      </div>
+      <div class="dialogactions">
+        <button type="button" data-close data-i18n="cancel">Cancel</button>
+        <button type="submit" class="primary" data-i18n="saveSettings">Save settings</button>
+      </div>
+    </form>
+  </dialog>
+
+  <input id="fileCsv" type="file" accept=".csv,text/csv" hidden>
+  <input id="fileBackup" type="file" accept=".json,application/json" hidden>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/csv.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

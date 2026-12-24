@@ -1,0 +1,13 @@
+{
+  "name": "daraz-profit-tracker",
+  "version": "1.1.0",
+  "description": "Track orders and calculate profit or loss for Daraz sellers in Pakistan. Runs in the browser, no server needed.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/calc.test.js tests/csv.test.js tests/i18n.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

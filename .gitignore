@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Seller data must never be committed
+daraz-profit-backup-*.json
+daraz-orders-*.csv

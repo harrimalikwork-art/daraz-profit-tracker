@@ -1,0 +1,7 @@
+Order Number,Date,Product,SKU,Quantity,Unit Price,Discount,Unit Cost,Packaging,Shipping,Status
+SAMPLE-1001,2026-11-03,Phone Case Clear,CASE-01,2,450,0,180,20,0,Delivered
+SAMPLE-1002,2026-11-05,USB-C Cable 1m,CABLE-01,1,650,50,290,20,0,Delivered
+SAMPLE-1003,2026-11-09,Desk Lamp LED,LAMP-01,1,1850,0,1100,60,0,Returned
+SAMPLE-1004,2026-11-14,Phone Case Clear,CASE-01,1,450,0,180,20,0,Cancelled
+SAMPLE-1005,2026-11-20,Desk Lamp LED,LAMP-01,1,1850,100,1100,60,0,Shipped
+SAMPLE-1006,2026-11-22,Water Bottle 1L,BOTTLE-01,3,780,0,410,45,0,Pending
