@@ -4,6 +4,8 @@ A free tool for Daraz sellers in Pakistan to track orders and see the real profi
 
 It runs in your browser. There is no account and no server, and your orders are never uploaded.
 
+**[Open the app](https://harrimalikwork-art.github.io/daraz-profit-tracker/)** | [اردو میں کھولیں](https://harrimalikwork-art.github.io/daraz-profit-tracker/?lang=ur) | [Try the demo](https://harrimalikwork-art.github.io/daraz-profit-tracker/?demo)
+
 > Unofficial project. Not affiliated with, endorsed by or connected to Daraz.
 
 ## Screenshots
@@ -35,15 +37,19 @@ It runs in your browser. There is no account and no server, and your orders are 
 
 ## Installation
 
+### Use it online
+
+Open **[harrimalikwork-art.github.io/daraz-profit-tracker](https://harrimalikwork-art.github.io/daraz-profit-tracker/)**. There is nothing to install.
+
 ### Use it on your computer
 
 1. Click **Code**, then **Download ZIP** on this page.
 2. Extract the ZIP file.
 3. Double-click `index.html`.
 
-That is all. You do not need to install anything.
+This copy also works without internet.
 
-### Put it online with GitHub Pages
+### Host your own copy with GitHub Pages
 
 1. Fork this repository.
 2. Open **Settings**, then **Pages**.
